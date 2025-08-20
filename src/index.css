@@ -1,3 +1,15 @@
+*::-webkit-scrollbar {
+	width: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+	background-color: #4824ff;
+}
+
+*::-webkit-scrollbar-track {
+	background-color: #ffffff01;
+}
+
 html[data-theme='light'] {
 	--main-background: white;
 	--header-background: #ffffffe1;
@@ -76,7 +88,7 @@ header {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	height: 100px;
+	height: 13vh;
 }
 
 .menu {
@@ -101,8 +113,11 @@ header a:hover {
 .header-buttons {
 	display: flex;
 	gap: 20px;
-	align-items: center;
-	height: 55px;
+}
+
+.header-buttons-mobile {
+	display: flex;
+	gap: 5vw;
 }
 
 .btn {
@@ -120,6 +135,13 @@ header a:hover {
 	position: relative;
 	overflow: hidden;
 	outline: none;
+}
+
+.btn.mobile {
+	margin-right: 0;
+	margin-top: 5vw;
+	height: 18vw;
+	width: 60vw;
 }
 
 .btn:hover {
@@ -149,7 +171,21 @@ header a:hover {
 	background: var(--main-text-color);
 	cursor: pointer;
 	transition: 0.3s;
-	margin-right: 2%;
+}
+
+.icon-mobile {
+	margin-right: 0;
+	height: 13.5vw;
+	width: 13.5vw;
+}
+
+.icon-menu {
+	border-radius: 50%;
+	background-color: var(--switch-background);
+	border: 1px solid var(--main-elements-color);
+	cursor: pointer;
+	height: 13.45vw;
+	width: 13.45vw;
 }
 
 .icon.telegram.light {
@@ -174,10 +210,18 @@ header a:hover {
 	filter: drop-shadow(0px 0px 35px #4824ff40);
 }
 
+.icon-menu.light {
+	content: url('/public/icons/menu.svg');
+}
+
+.icon-menu.dark {
+	content: url('/public/icons/menu-dark.svg');
+}
+
 .switch {
 	width: 98px;
 	height: 53px;
-	border-radius: 55px;
+	border-radius: 13.5vw;
 	background-color: var(--switch-background);
 	border: 1px solid var(--main-elements-color);
 	overflow: hidden;
@@ -185,16 +229,27 @@ header a:hover {
 	position: relative;
 }
 
+.switch-mobile {
+	width: 22vw;
+	height: 13.45vw;
+}
+
 .theme {
 	margin: 2px;
 	width: 51px;
 	height: 51px;
-	border-radius: 55px;
+	border-radius: 13.5vw;
 	background-color: var(--theme-background);
 	transition: transform 0.5s ease-in-out;
 	position: absolute;
 	top: 0;
 	left: 0;
+}
+
+.theme-mobile {
+	margin: 0.5vw;
+	width: 12.45vw;
+	height: 12.45vw;
 }
 
 .theme.light {
@@ -215,8 +270,18 @@ header a:hover {
 	place-items: center;
 }
 
+.welcome-block.mobile {
+	padding-top: 14vh;
+	height: 86vh;
+	flex-direction: column;
+}
+
 .welcome-block h1 {
 	font-size: 52px;
+}
+
+.welcome-block.mobile h1 {
+	font-size: 24px;
 }
 
 .welcome-block h2 {
@@ -224,9 +289,17 @@ header a:hover {
 	font-weight: 450;
 }
 
+.welcome-block.mobile h2 {
+	font-size: 16px;
+}
+
 .welcome-block h3 {
 	font-size: 30px;
 	font-weight: 300;
+}
+
+.welcome-block.mobile h3 {
+	font-size: 15px;
 }
 
 .title {
@@ -260,9 +333,19 @@ header a:hover {
 	width: 55%;
 }
 
+.welcome-block .first-block.mobile {
+	width: 100%;
+	text-align: center;
+}
+
 .main-image-box {
 	width: 45%;
 	margin-top: -3%;
+}
+
+.main-image-box.mobile {
+	width: 80vw;
+	margin: 0 5vw 0 5vw;
 }
 
 .first-image-layer {
@@ -270,10 +353,20 @@ header a:hover {
 	height: 550px;
 }
 
+.fifth-image-layer.mobile {
+	height: 80vw;
+}
+
 .second-image-layer {
 	animation: bouncing 5s linear infinite;
 	height: 550px;
 	width: 550px;
+}
+
+.second-image-layer.mobile {
+	animation: bouncing-mobile 5s linear infinite;
+	height: 80vw;
+	width: 80vw;
 }
 
 .third-image-layer {
@@ -283,6 +376,12 @@ header a:hover {
 	margin-top: 24px;
 }
 
+.third-image-layer.mobile {
+	height: 80vw;
+	margin-left: -80.2vw;
+	margin-top: 4vw;
+}
+
 .fourth-image-layer {
 	height: 550px;
 	position: absolute;
@@ -290,11 +389,23 @@ header a:hover {
 	margin-top: 24px;
 }
 
+.fourth-image-layer.mobile {
+	height: 80vw;
+	margin-left: -85vw;
+	margin-top: 2vh;
+}
+
 .fifth-image-layer {
 	height: 550px;
 	position: absolute;
 	margin-left: -1100px;
 	margin-top: 24px;
+}
+
+.fifth-image-layer.mobile {
+	height: 80vw;
+	margin-left: -70vw;
+	margin-top: -5vh;
 }
 
 @keyframes bouncing {
@@ -309,12 +420,28 @@ header a:hover {
 	}
 }
 
+@keyframes bouncing-mobile {
+	0% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(3.7vw);
+	}
+	0% {
+		transform: translateY(0);
+	}
+}
+
 .service-block {
 	margin-left: -5vw;
 	margin-right: -5vw;
 	padding: 0 5vw;
 	background: var(--service-background);
 	align-content: center;
+}
+
+.service-block.mobile {
+	height: 200vw;
 }
 
 .service-block .tag {
@@ -358,6 +485,10 @@ header a:hover {
 	align-items: center;
 }
 
+.portfolio-block .first-block.mobile {
+	margin-top: 5vw;
+}
+
 .portfolio-block .main-title {
 	font-size: 56px;
 	font-family: 'Prata';
@@ -367,12 +498,23 @@ header a:hover {
 	background-clip: text;
 }
 
+.portfolio-block .main-title.mobile {
+	font-size: 28px;
+	margin-left: 3vw;
+	z-index: 1;
+}
+
 .portfolio-block .array-icon {
 	margin: 0 20px;
 	padding: 0;
 	width: 75px;
 	filter: drop-shadow(20px 20px 15px #4824ff25);
 	color: #4824ff;
+}
+
+.portfolio-block .array-icon.mobile {
+	margin: 0 10px 4px 8px;
+	width: 45px;
 }
 
 .portfolio-block .title-border {
@@ -386,6 +528,10 @@ header a:hover {
 		-1px -1px 0 var(--main-border-color);
 }
 
+.portfolio-block .title-border.mobile {
+	font-size: 28px;
+}
+
 .gradient-part-one {
 	position: absolute;
 	background: linear-gradient(to right, transparent, var(--main-background));
@@ -394,12 +540,22 @@ header a:hover {
 	width: 200px;
 }
 
+.gradient-part-one.mobile {
+	height: 10vw;
+	width: 18vw;
+}
+
 .gradient-part-two {
 	position: absolute;
 	background: linear-gradient(to left, transparent, var(--main-background));
 	color: transparent;
 	height: 70px;
 	width: 200px;
+}
+
+.gradient-part-two.mobile {
+	height: 10vw;
+	width: 18vw;
 }
 
 .portfolio-block .tag {
@@ -416,6 +572,10 @@ header a:hover {
 	transition: 0.5s ease-in-out;
 }
 
+.portfolio-block .tag.mobile {
+	font-size: 15px;
+}
+
 .portfolio-block .tag:hover {
 	background: #4824ff;
 	color: white;
@@ -428,11 +588,30 @@ header a:hover {
 	border: 1px solid #4824ff;
 }
 
+.filter-scrollbar {
+	margin-left: -5vw;
+	margin-right: -5vw;
+	padding-left: 5vw;
+	display: flex;
+	overflow-x: auto;
+	scroll-behavior: smooth;
+	white-space: nowrap;
+	-webkit-overflow-scrolling: touch;
+}
+
+.filter-scrollbar::-webkit-scrollbar {
+	height: 0px;
+}
+
 .review-block {
 	margin: 80px 0px;
 	height: 580px;
 	background: #4824ff;
 	border-radius: 28px;
+}
+
+.review-block.mobile {
+	height: 168vw;
 }
 
 .review-block h1 {
@@ -450,6 +629,14 @@ header a:hover {
 	line-height: 32px;
 }
 
+.review-block .description.mobile {
+	text-align: left;
+	margin-top: -4vw;
+	font-size: 4.7vw;
+	line-height: 6.5vw;
+	margin: 7vw;
+}
+
 .review-block .selecting {
 	background: white;
 	color: black;
@@ -464,11 +651,22 @@ header a:hover {
 	width: 1260px;
 }
 
+.review-carousel.mobile {
+	width: 100vw;
+	margin-left: -5vw;
+	margin-right: -5vw;
+}
+
 .review-container {
 	display: flex;
 	overflow-x: scroll;
 	scroll-behavior: smooth;
 	overflow: hidden;
+}
+
+.review-container.mobile {
+	width: 100vw;
+	margin: -8vw;
 }
 
 .next-button {
@@ -479,16 +677,19 @@ header a:hover {
 	cursor: pointer;
 	transition: 0.7s;
 	align-content: center;
-	margin: 16px 0 0 10px;
+	margin: 1vw 0.2vw 1vw 0.2vw;
+}
+
+.next-button.mobile {
+	scale: 0.9;
 }
 
 .next-button .array-next-icon {
 	content: url(/public/icons/array-next.svg);
 	scale: 0.7;
 	height: 50px;
-	padding: 15px;
-	margin-top: -13px;
-	margin-left: -11px;
+	padding: 0 17px;
+	margin: auto;
 }
 
 .next-button:hover {
@@ -503,6 +704,10 @@ header a:hover {
 	min-width: 420px;
 }
 
+.review-card.mobile {
+	min-width: 100vw;
+}
+
 .review-content {
 	height: 230px;
 	width: 384px;
@@ -512,18 +717,30 @@ header a:hover {
 	color: black;
 }
 
+.review-content.mobile {
+	scale: 0.9;
+	width: 90vw;
+	height: 72vw;
+	margin: 5vw;
+}
+
 .review-block .review {
 	margin-top: auto;
-	font-size: 19px;
-	line-height: 27px;
-	width: 90%;
+	font-size: 20px;
+	line-height: 25px;
+	width: 95%;
+}
+
+.review-block .review.mobile {
+	font-size: 5.3vw;
+	line-height: 6.7vw;
 }
 
 .review-block .link {
 	display: flex;
 	position: right;
 	height: 40px;
-	width: 80px;
+	width: 70px;
 	background: black;
 	border-radius: 24px;
 	cursor: pointer;
@@ -563,6 +780,11 @@ header a:hover {
 	font-size: 26px;
 }
 
+.guarantees-block.mobile {
+	height: 240vw;
+	font-size: 6vw;
+}
+
 .guarantees-points {
 	list-style-type: none;
 	padding-left: 20px;
@@ -571,6 +793,10 @@ header a:hover {
 .guarantees-points li {
 	position: relative;
 	padding-left: 60px;
+}
+
+.guarantees-points.mobile li {
+	padding-left: 8vw;
 }
 
 .guarantees-points li::before {
@@ -585,6 +811,10 @@ header a:hover {
 	background-repeat: no-repeat;
 	margin-left: -20px;
 	margin-top: 15px;
+}
+
+.guarantees-points.mobile li::before {
+	width: 9vw;
 }
 
 .point {
@@ -635,6 +865,11 @@ header a:hover {
 	height: 70px;
 	background-size: 100% 100%;
 	background-image: url('/public/icons/array.svg');
+}
+
+.btn-up.mobile::before {
+	width: 15vw;
+	height: 15vw;
 }
 
 [id] {

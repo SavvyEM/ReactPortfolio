@@ -1,10 +1,12 @@
 import React, { useState, useRef, useEffect, use } from "react";
 import './Carousel.css';
+import Resize from "./Resize";
 
 const importAll = (r) => r.keys().map(r);
 const images = importAll(require.context('/public/images/all', false, /\.(png|jpe?g|svg)$/));
 
 const Carousel = ({ direction }) => {
+  const isPortrait = Resize();
   const carouselRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
   const requestIdRef = useRef(null);
@@ -45,10 +47,10 @@ const Carousel = ({ direction }) => {
       onMouseLeave={() => setIsHovered(false)}>
       <div className="carousel-content">
         {images.map((image, index) => (
-          <img src={image} key={index} alt="" className="carousel-image" onClick={() => setSelectedImage(index)} />
+          <img src={image} key={index} alt="" className={isPortrait ? "carousel-image" : 'carousel-image mobile'} onClick={() => setSelectedImage(index)} />
         ))}
         {images.map((image, index) => (
-          <img src={image} key={index} alt="" className="carousel-image" onClick={() => setSelectedImage(index)} />
+          <img src={image} key={index} alt="" className={isPortrait ? "carousel-image" : 'carousel-image mobile'} onClick={() => setSelectedImage(index)} />
         ))}
       </div>
       {selectedImage && (

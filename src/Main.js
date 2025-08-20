@@ -10,8 +10,12 @@ import OnReact from './OnReact';
 import OnNext from './OnNext';
 import Review from './Review';
 import Theme from './Theme';
+import ModalMenu from './ModalMenu';
+import Resize from './Resize';
+
 
 function Main() {
+  const isPortrait = Resize();
   const { theme, setTheme } = Theme();
   const [isDarkTheme, setIsDarkTheme] = useState(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -30,9 +34,6 @@ function Main() {
   const darkTheme = () => {
     setTheme('dark');
   }
-
-  const [showModal, setShowModal] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState('All');
 
   // Заменить на свои работы
   const renderComponent = () => {
@@ -57,12 +58,25 @@ function Main() {
         return <AllGallery />
     }
   }
+
+  const [showModal, setShowModal] = useState(false);
+  const [showModalMenu, setShowModalMenu] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
   const handleOpenModal = () => {
     setShowModal(true);
   };
 
   const handleCloseModal = () => {
     setShowModal(false);
+  };
+
+  const handleOpenModalMenu = () => {
+    setShowModalMenu(true);
+  };
+
+  const handleCloseModalMenu = () => {
+    setShowModalMenu(false);
   };
 
   const containerRef = useRef(null);
@@ -130,8 +144,23 @@ function Main() {
     window.addEventListener('scroll', scrollUp)
   }, [])
 
-  const toBlock = (height) => {
-    window.scrollTo({ top: height, left: 0, behavior: 'smooth' });
+  const toBlock = (blockId) => {
+    console.log('Trying to scroll to block:', blockId);
+    const element = document.getElementById(blockId);
+    if (element) {
+      console.log('Element found:', element);
+      element.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+        inline: 'nearest'
+      });
+      // Дополнительный скролл для учета фиксированного хедера
+      setTimeout(() => {
+        window.scrollBy(0, -110);
+      }, 100);
+    } else {
+      console.log('Element not found for ID:', blockId);
+    }
   }
 
   // Универсальная функция для поиска скроллируемого контейнера
@@ -150,155 +179,159 @@ function Main() {
   return (
     <div>
       <header>
-        <div className="navigation">
-          <div className='menu'>
-            <a onClick={() => {
-              const el = document.getElementById('about');
-              if (el) {
-                const y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 110;
-                const scrollParent = getScrollableParent(el);
-                console.log('scroll to about', y, 'parent:', scrollParent);
-                if (scrollParent === window) {
-                  window.scrollTo({ top: y, behavior: 'smooth' });
-                } else {
-                  scrollParent.scrollTo({ top: y, behavior: 'smooth' });
-                }
-              }
-            }}>Обо мне</a>
-            <a onClick={() => {
-              const el = document.getElementById('services');
-              if (el) {
-                const y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 110;
-                const scrollParent = getScrollableParent(el);
-                console.log('scroll to services', y, 'parent:', scrollParent);
-                if (scrollParent === window) {
-                  window.scrollTo({ top: y, behavior: 'smooth' });
-                } else {
-                  scrollParent.scrollTo({ top: y, behavior: 'smooth' });
-                }
-              }
-            }}>Услуги</a>
-            <a onClick={() => {
-              const el = document.getElementById('portfolio');
-              if (el) {
-                const y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 110;
-                const scrollParent = getScrollableParent(el);
-                console.log('scroll to portfolio', y, 'parent:', scrollParent);
-                if (scrollParent === window) {
-                  window.scrollTo({ top: y, behavior: 'smooth' });
-                } else {
-                  scrollParent.scrollTo({ top: y, behavior: 'smooth' });
-                }
-              }
-            }}>Портфолио</a>
-            <a onClick={() => {
-              const el = document.getElementById('reviews');
-              if (el) {
-                const y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 110;
-                const scrollParent = getScrollableParent(el);
-                console.log('scroll to reviews', y, 'parent:', scrollParent);
-                if (scrollParent === window) {
-                  window.scrollTo({ top: y, behavior: 'smooth' });
-                } else {
-                  scrollParent.scrollTo({ top: y, behavior: 'smooth' });
-                }
-              }
-            }}>Отзывы</a>
-            <a onClick={() => {
-              const el = document.getElementById('guarantees');
-              if (el) {
-                const y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - 110;
-                const scrollParent = getScrollableParent(el);
-                console.log('scroll to guarantees', y, 'parent:', scrollParent);
-                if (scrollParent === window) {
-                  window.scrollTo({ top: y, behavior: 'smooth' });
-                } else {
-                  scrollParent.scrollTo({ top: y, behavior: 'smooth' });
-                }
-              }
-            }}>Гарантии</a>
-          </div>
+        {isPortrait ? (
+          <div className="navigation">
+            <div className='menu'>
+              <a onClick={upButton}>Обо мне</a>
+              <a onClick={() => toBlock('services')}>Услуги</a>
+              <a onClick={() => toBlock('portfolio')}>Портфолио</a>
+              <a onClick={() => toBlock('reviews')}>Отзывы</a>
+              <a onClick={() => toBlock('guarantees')}>Гарантии</a>
+            </div>
 
-          <div className="header-buttons">
-            <button onClick={handleOpenModal} className="btn" aria-label="Связаться">
-              Связаться
-            </button>
-            <a href="https://t.me/savvyem" target="_blank" className={theme === 'light' ? 'icon telegram light' : 'icon telegram dark'} />
-            <a href="https://www.instagram.com/tich0rem/" target="_blank" className={theme === 'light' ? 'icon instagram light' : 'icon instagram dark'} />
+            <div className="header-buttons">
+              <button onClick={handleOpenModal} className="btn" aria-label="Связаться">
+                Связаться
+              </button>
+              <a href="https://t.me/savvyem" target="_blank" className={theme === 'light' ? 'icon telegram light' : 'icon telegram dark'} />
+              <a href="https://www.instagram.com/tich0rem/" target="_blank" className={theme === 'light' ? 'icon instagram light' : 'icon instagram dark'} />
 
-            <div className="switch" onClick={toggleTheme}>
-              <div className={theme === 'light' ? 'theme light' : 'theme dark'}
-                style={{ transform: isDarkTheme ? 'translateX(38px)' : 'translateX(0px)' }}>
+              <div className="switch" onClick={toggleTheme}>
+                <div className={theme === 'light' ? 'theme light' : 'theme dark'}
+                  style={{ transform: isDarkTheme ? 'translateX(38px)' : 'translateX(0px)' }}>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          </div>)
+          :
+          (<div className='navigation'>
+            <div className="switch switch-mobile" onClick={toggleTheme}>
+              <div className={theme === 'light' ? 'theme theme-mobile light' : 'theme theme-mobile dark'}
+                style={{ transform: isDarkTheme ? 'translateX(8.6vw)' : 'translateX(0)' }}>
+              </div>
+            </div>
+
+            <div className="header-buttons-mobile">
+              <a href="https://t.me/savvyem" target="_blank" className={theme === 'light' ? 'icon icon-mobile telegram light' : 'icon icon-mobile telegram dark'} />
+              <a href="https://www.instagram.com/tich0rem/" target="_blank" className={theme === 'light' ? 'icon icon-mobile instagram light' : 'icon icon-mobile instagram dark'} />
+              <a onClick={handleOpenModalMenu} className={theme === 'light' ? 'icon-menu light' : 'icon-menu dark'} />
+            </div>
+          </div>)}
       </header>
 
+      <ModalMenu show={showModalMenu} onClose={handleCloseModalMenu}>
+        <a onClick={() => { upButton(); handleCloseModalMenu(); }}>Обо мне</a>
+        <a onClick={() => { toBlock('services'); handleCloseModalMenu(); }}>Услуги</a>
+        <a onClick={() => { toBlock('portfolio'); handleCloseModalMenu(); }}>Портфолио</a>
+        <a onClick={() => { toBlock('reviews'); handleCloseModalMenu(); }}>Отзывы</a>
+        <a onClick={() => { toBlock('guarantees'); handleCloseModalMenu(); }}>Гарантии</a>
+      </ModalMenu>
+
       <ModalWindow show={showModal} onClose={handleCloseModal}>
-        <h2 style={{ color: "#4824ff", fontSize: "40px" }}>Контакты</h2>
-        <p style={{ fontSize: "22px" }}>Вы можете связаться со мной в телеграм<br /> или в инстаграм</p>
+        <h2 style={{ color: '#4824ff', fontSize: isPortrait ? '40px' : '15vw', marginTop: isPortrait ? '' : '0' }}>Контакты</h2>
+        {isPortrait ? (
+          <p style={{ fontSize: '22px' }}>Вы можете связаться со мной в телеграм <br /> или инстаграм</p>
+        )
+          : (
+            <p style={{ fontSize: '33px' }}>Вы можете связаться со мной в телеграм <br /> или инстаграм</p>
+          )}
       </ModalWindow>
 
-      <div id="about" className="welcome-block">
-        <div className="first-block">
-          <h1>Веб-разработчик/программист <span className="title">SavvyEm</span></h1>
-          <h2 style={{ marginBottom: "7%", marginTop: "7%" }}>
-            Создаю <span style={{ color: "#4824ff" }}>сайты</span><br /> под ваши запросы
-          </h2>
-          <h3>Занимаюсь веб-разработкой<br />
-            на протяжении <span style={{ color: "#4824ff" }}> 3 лет</span></h3>
-        </div>
+      {isPortrait ? (
+        <div id="about" className="welcome-block">
+          <div className="first-block">
+            <h1>Веб-разработчик/программист <span className="title">SavvyEm</span></h1>
+            <h2 style={{ marginBottom: "7%", marginTop: "7%" }}>
+              Создаю <span style={{ color: "#4824ff" }}>сайты</span><br /> под ваши запросы
+            </h2>
+            <h3>Занимаюсь веб-разработкой<br />
+              на протяжении <span style={{ color: "#4824ff" }}> 3 лет</span></h3>
+          </div>
 
-        <div className="main-image-box">
-          {/* <img src="./images/1.png" alt='' className="first-image-layer" draggable="false" /> */}
-          {/* ДОПОЛНИТЬ ФОТОГРАФИЯМИ */}
-          <img src="./images/1.png" alt='' className="second-image-layer" draggable="false" />
-          {/* <img src="./images/1.png" alt='' className="third-image-layer" 
+          <div className="main-image-box">
+            {/* <img src="./images/1.png" alt='' className="first-image-layer" draggable="false" /> */}
+            {/* ДОПОЛНИТЬ ФОТОГРАФИЯМИ */}
+            <img src="./images/1.png" alt='' className="second-image-layer" draggable="false" />
+            {/* <img src="./images/1.png" alt='' className="third-image-layer" 
             src={theme === 'light' ? './images/1.png' : './images/1-dark.png'}
           draggable="false" />
           <img src="./images/1.png" alt='' className="fourth-image-layer" draggable="false" />
           <img src="./images/1.png" alt='' className="fifth-image-layer" draggable="false" /> */}
-        </div>
-      </div>
+          </div>
+        </div>)
+        :
+        (
+          <div id="about" className="welcome-block mobile">
+            <div className="main-image-box mobile">
+              {/* <img src="./images/1.png" alt='' className="first-image-layer mobile" draggable="false" /> */}
+              {/* ДОПОЛНИТЬ ФОТОГРАФИЯМИ */}
+              <img src="./images/1.png" alt='' className="second-image-layer mobile" draggable="false" />
+              {/* <img src="./images/1.png" alt='' className="third-image-layer mobile" 
+            src={theme === 'light' ? './images/1.png' : './images/1-dark.png'}
+          draggable="false" />
+          <img src="./images/1.png" alt='' className="fourth-image-layer mobile" draggable="false" />
+          <img src="./images/1.png" alt='' className="fifth-image-layer mobile" draggable="false" /> */}
+            </div>
 
-      <div id="services" className="service-block" draggable="false">
-        <h1 style={{ fontSize: "52px" }}>УСЛУГИ</h1>
-        <p style={{ fontSize: "27px" }}>Создаю
+            <div className="first-block mobile">
+              <h1>Веб-разработчик/программист <span className="title">SavvyEm</span></h1>
+              <h2 style={{ marginBottom: "7%", marginTop: "7%" }}>
+                Создаю <span style={{ color: "#4824ff" }}>сайты</span><br /> под ваши запросы
+              </h2>
+              <h3>Занимаюсь веб-разработкой<br />
+                на протяжении <span style={{ color: "#4824ff" }}> 3 лет</span></h3>
+
+              <button onClick={handleOpenModal} className="btn mobile" aria-label="Связаться">Связаться</button>
+            </div>
+          </div>
+        )}
+
+      <div id="services" className={isPortrait ? "services-block" : "services-block mobile"} draggable="false">
+        <h1 style={{ fontSize: isPortrait ? '52px' : '10vw' }}>УСЛУГИ</h1>
+        <p style={{ fontSize: isPortrait ? '27px' : '6vw' }}>Создаю
           <span style={{ color: "#4824ff" }}> сайты </span>
           по следующим направлениям:</p>
 
-        <div style={{ display: "flex" }}>
-          <p className="tag"><span className={theme === 'light' ? 'tag-icon light' : 'tag-icon dark'}></span>Одностраничные сайты</p>
-          <p className="tag"><span className={theme === 'light' ? 'tag-icon light' : 'tag-icon dark'}></span>Многостраничные сайты</p>
-          <p className="tag"><span className={theme === 'light' ? 'tag-icon light' : 'tag-icon dark'}></span>Сайты на React</p>
-          <p className="tag"><span className={theme === 'light' ? 'tag-icon light' : 'tag-icon dark'}></span>Сайты на Next.js</p>
+        <div style={{ display: isPortrait ? 'flex' : '' }}>
+          <p className={isPortrait ? 'tag' : 'tag mobile'}><span className={`tag-icon ${theme === 'light' ? 'tag-icon icon-light' : 'tag-icon icon-dark'}
+          ${isPortrait ? '' : 'mobile'}`}></span>Одностраничные сайты</p>
+          <p className={isPortrait ? 'tag' : 'tag mobile'}><span className={`tag-icon ${theme === 'light' ? 'tag-icon icon-light' : 'tag-icon icon-dark'}
+          ${isPortrait ? '' : 'mobile'}`}></span>Многостраничные сайты</p>
+          <p className={isPortrait ? 'tag' : 'tag mobile'}><span className={`tag-icon ${theme === 'light' ? 'tag-icon icon-light' : 'tag-icon icon-dark'}
+          ${isPortrait ? '' : 'mobile'}`}></span>Сайты на React</p>
+          <p className={isPortrait ? 'tag' : 'tag mobile'}><span className={`tag-icon ${theme === 'light' ? 'tag-icon icon-light' : 'tag-icon icon-dark'}
+          ${isPortrait ? '' : 'mobile'}`}></span>Сайты на Next.js</p>
         </div>
-        <div style={{ display: "flex", marginTop: "16px" }}>
-          <p className="tag"><span className={theme === 'light' ? 'tag-icon light' : 'tag-icon dark'}></span>Сайты без фреймворка</p>
-          <p className="tag"><span className={theme === 'light' ? 'tag-icon light' : 'tag-icon dark'}></span>Сайты без готового дизайна</p>
-          <p className="tag"><span className={theme === 'light' ? 'tag-icon light' : 'tag-icon dark'}></span>Сайты с готовым дизайном</p>
+        <div style={{ display: isPortrait ? 'flex' : '', marginTop: isPortrait ? '16px' : '' }}>
+          <p className={isPortrait ? 'tag' : 'tag mobile'}><span className={`tag-icon ${theme === 'light' ? 'tag-icon icon-light' : 'tag-icon icon-dark'}
+          ${isPortrait ? '' : 'mobile'}`}></span>Сайты без фреймворка</p>
+          <p className={isPortrait ? 'tag' : 'tag mobile'}><span className={`tag-icon ${theme === 'light' ? 'tag-icon icon-light' : 'tag-icon icon-dark'}
+          ${isPortrait ? '' : 'mobile'}`}></span>Сайты без готового дизайна</p>
+          <p className={isPortrait ? 'tag' : 'tag mobile'}><span className={`tag-icon ${theme === 'light' ? 'tag-icon icon-light' : 'tag-icon icon-dark'}
+          ${isPortrait ? '' : 'mobile'}`}></span>Сайты с готовым дизайном</p>
         </div>
 
-        <p style={{ fontSize: "27px" }}>Открыт для сотрудничества и создания сайтов по другим направлениям веб-разработки. <br />
+        <p style={{ fontSize: isPortrait ? "27px" : '6vw' }}>Открыт для сотрудничества и создания сайтов по другим направлениям веб-разработки. <br />
           Детальней готов обсудить при
           <span style={{ color: "#4824ff", cursor: "pointer" }} onClick={handleOpenModal}> личной переписке</span>
         </p>
       </div>
 
       <div id='portfolio' className='portfolio-block'>
-        <div className="first-block">
-          <h1 className="main-title">Портфолио</h1>
-          <div style={{ position: "absolute", marginLeft: "-660px" }}>
-            <p className="gradient-part-one"></p>
-            <p className="title-border">Портф</p>
+        <div className={isPortrait ? 'first-block' : 'first-block mobile'}>
+          <h1 className={isPortrait ? 'main-title' : 'main-title mobile'}>Портфолио</h1>
+          <div style={{ position: "absolute", marginLeft: isPortrait ? '-660px' : '80vw' }}>
+            <p className={isPortrait ? "gradient-part-one" : 'gradient-part-one mobile'}></p>
+            {isPortrait ? (<p className='title-border'>Портф</p>)
+              : (<p className='title-border mobile'>Пор</p>)}
           </div>
-          <div style={{ position: "absolute", marginLeft: "620px" }}>
-            <p className="gradient-part-two"></p>
-            <p className="title-border">Фолио</p>
+          <div style={{ position: "absolute", marginLeft: isPortrait ? "620px" : '75vw' }}>
+            <p className={isPortrait ? "gradient-part-two" : 'gradient-part-two mobile'}></p>
+            {isPortrait ? (<p className="title-border">Фолио</p>)
+              : (<p className='title-border mobile'>лио</p>)}
           </div>
           <svg
-            className="array-icon"
+            className={isPortrait ? "array-icon" : "array-icon mobile"}
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -314,15 +347,33 @@ function Main() {
           </svg>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: "20px" }}>
-          <p className={`tag ${selectedCategory === 'All' ? 'selected' : ''}`} onClick={() => setSelectedCategory('All')}>Все работы</p>
-          <p className={`tag ${selectedCategory === 'OnePage' ? 'selected' : ''}`} onClick={() => setSelectedCategory('OnePage')}>Одностраничные</p>
-          <p className={`tag ${selectedCategory === 'ManyPages' ? 'selected' : ''}`} onClick={() => setSelectedCategory('ManyPages')}>Многостраничные</p>
-          <p className={`tag ${selectedCategory === 'WithDesign' ? 'selected' : ''}`} onClick={() => setSelectedCategory('WithDesign')}>С готовым дизайном</p>
-          <p className={`tag ${selectedCategory === 'WithoutDesign' ? 'selected' : ''}`} onClick={() => setSelectedCategory('WithoutDesign')}>Без готового дизайна</p>
-          <p className={`tag ${selectedCategory === 'WithoutFrame' ? 'selected' : ''}`} onClick={() => setSelectedCategory('WithoutFrame')}>Без фреймворка</p>
-          <p className={`tag ${selectedCategory === 'OnReact' ? 'selected' : ''}`} onClick={() => setSelectedCategory('OnReact')}>На React.js</p>
-          <p className={`tag ${selectedCategory === 'OnNext' ? 'selected' : ''}`} onClick={() => setSelectedCategory('OnNext')}>На Next.js</p>
+        <div className={isPortrait ? '' : 'filter-scrollbar'}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: "20px" }}>
+            <p className={`tag ${selectedCategory === 'All' ? 'selected' : ''}
+                          ${isPortrait ? '' : 'mobile'}`}
+              onClick={() => setSelectedCategory('All')}>Все работы</p>
+            <p className={`tag ${selectedCategory === 'OnePage' ? 'selected' : ''}
+                          ${isPortrait ? '' : 'mobile'}`}
+              onClick={() => setSelectedCategory('OnePage')}>Одностраничные</p>
+            <p className={`tag ${selectedCategory === 'ManyPages' ? 'selected' : ''}
+                          ${isPortrait ? '' : 'mobile'}`}
+              onClick={() => setSelectedCategory('ManyPages')}>Многостраничные</p>
+            <p className={`tag ${selectedCategory === 'WithDesign' ? 'selected' : ''}
+                          ${isPortrait ? '' : 'mobile'}`}
+              onClick={() => setSelectedCategory('WithDesign')}>С готовым дизайном</p>
+            <p className={`tag ${selectedCategory === 'WithoutDesign' ? 'selected' : ''}
+                          ${isPortrait ? '' : 'mobile'}`}
+              onClick={() => setSelectedCategory('WithoutDesign')}>Без готового дизайна</p>
+            <p className={`tag ${selectedCategory === 'WithoutFrame' ? 'selected' : ''}
+                          ${isPortrait ? '' : 'mobile'}`}
+              onClick={() => setSelectedCategory('WithoutFrame')}>Без фреймворка</p>
+            <p className={`tag ${selectedCategory === 'OnReact' ? 'selected' : ''}
+                          ${isPortrait ? '' : 'mobile'}`}
+              onClick={() => setSelectedCategory('OnReact')}>На React.js</p>
+            <p className={`tag ${selectedCategory === 'OnNext' ? 'selected' : ''}
+                          ${isPortrait ? '' : 'mobile'}`}
+              onClick={() => setSelectedCategory('OnNext')}>На Next.js</p>
+          </div>
         </div>
 
         <div className="content" style={{ marginLeft: "-5vw", marginRight: "-5vw" }}>
@@ -330,17 +381,17 @@ function Main() {
         </div>
       </div>
 
-      <div id="reviews" className="review-block">
-        <h1>ОТЗЫВЫ</h1>
-        <span className="description">Отзывы клиентов</span>
+      <div id="reviews" className={isPortrait ? "review-block" : "review-block mobile"}>
+        <h1 style={{ fontSize: isPortrait ? '50px' : '10vw' }}>ОТЗЫВЫ</h1>
+        <span className={isPortrait ? "description" : "description mobile"}>Отзывы клиентов</span>
         написанные со своих
         <span className="selecting"> личных аккаунтов. </span>
         <br /> Любой отзыв можно <span className="selecting"> открыть</span>
         в телеграм и <span className="selecting"> спросить</span> от впечатлениях
         работы со мной <br /> у создателя отзыва лично
 
-        <div className="review-carousel">
-          <div className="review-container" ref={containerRef}>
+        <div className={isPortrait ? "review-carousel" : "review-carousel mobile"}>
+          <div className={isPortrait ? "review-container" : "review-container mobile"} ref={containerRef}>
             {reviews.slice(-visibleReviews)}
             {reviews}
             {reviews.slice(0, visibleReviews)}
@@ -348,18 +399,18 @@ function Main() {
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <p className="next-button" style={{ transform: 'rotate(180deg)' }}>
+          <p className={isPortrait ? "next-button" : "next-button mobile"} style={{ transform: 'rotate(180deg)' }}>
             <p className='array-next-icon' onClick={btnPrevReview} /></p>
-          <p className="next-button">
+          <p className={isPortrait ? "next-button" : "next-button mobile"}>
             <p className="array-next-icon" onClick={btnNextReview} />
           </p>
         </div>
       </div>
 
-      <div id="guarantees" className="guarantees-block">
-        <h1 style={{ fontSize: '52px', paddingBottom: '20px' }}>ГАРАНТИИ</h1>
+      <div id="guarantees" className={isPortrait ? "guarantees-block" : 'guarantees-block mobile'}>
+        <h1 style={{ fontSize: isPortrait ? '52px' : '10vw', paddingBottom: isPortrait ? '20px' : '0' }}>ГАРАНТИИ</h1>
 
-        <ol className="guarantees-points">
+        <ol className={isPortrait ? "guarantees-points" : "guarantees-points mobile"}>
           <li className="point">
             Оплату принимаю через платежную систему
             <span style={{ color: '#4824ff' }}> СБП</span>,
@@ -386,7 +437,7 @@ function Main() {
 
       <div className="footer">SavvyEm</div>
 
-      <div className={scroll < 1960 ? '' : 'btn-up'} onClick={upButton} aria-label="Наверх"></div>
+      <div className={scroll < 1960 ? '' : isPortrait ? 'btn-up' : 'btn-up mobile'} onClick={upButton} aria-label="Наверх"></div>
     </div>
   );
 }
