@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280">
+<title>React Portfolio — React 19 · JavaScript · CSS</title>
+<defs><linearGradient id="bg" x2="1" y2=".5"><stop stop-color="#101827"/><stop offset="1" stop-color="#152c3f"/></linearGradient><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="294" y2="221"><stop stop-color="#69ddff"/><stop offset="1" stop-color="#849dff"/></linearGradient></defs>
+<rect width="1200" height="280" rx="22" fill="url(#bg)"/>
+<g font-family="Verdana,Arial,sans-serif"><text x="59" y="77" font-size="24" letter-spacing="5" fill="#69ddff">SAVVYEM</text><text x="55" y="157" font-size="62" font-weight="700" letter-spacing="-2" fill="#f4f7ff">React Portfolio</text><text x="59" y="218" font-size="26" fill="#c1d1e7">React 19 · JavaScript · CSS</text></g>
+<g transform="translate(808 23)" color="#69ddff" fill="none" stroke="url(#ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="165" cy="117" rx="132" ry="46" transform="rotate(0 165 117)"/><ellipse cx="165" cy="117" rx="132" ry="46" transform="rotate(60 165 117)"/><ellipse cx="165" cy="117" rx="132" ry="46" transform="rotate(120 165 117)"/><circle cx="165" cy="117" r="17"/><circle cx="165" cy="117" r="7" fill="currentColor" stroke="none"/></g></svg>
